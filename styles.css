@@ -1,0 +1,450 @@
+
+/* -----------------------------
+   Fonts
+   ----------------------------- */
+
+@import url('https://fonts.googleapis.com/css?family=Nunito:400,700');
+
+@font-face {
+    font-family: 'NMS Glyphs';
+    src: url('./bin/NMS-Glyphs-Mono.ttf') format('truetype');
+}
+
+/* -----------------------------
+   UI CLARITY / SECTION STYLING
+   ----------------------------- */
+
+body {
+    background-color: hsl(228, 10%, 10%);
+    color: hsl(0, 0%, 85%);
+    font-family: Nunito, sans-serif;
+    padding: 10px;
+}
+
+h1, h2 {
+    text-align: center
+}
+
+/* Make each OCR section feel like its own panel */
+.instructions {
+    border: 2px solid rgba(255, 200, 80, 0.35);
+    border-radius: 12px;
+    background: rgba(0,0,0,0.22);
+    margin: 10px;
+    padding: 10px;
+    width: 92%;
+}
+
+/* Give section titles a bit more weight */
+.instructions b {
+    display: inline-block;
+    font-size: 1.05em;
+    letter-spacing: 0.2px;
+    margin-bottom: 4px;
+}
+
+/* Space out elements inside OCR panels */
+.instructions input[type="file"],
+.instructions button,
+.instructions select {
+    margin-top: 8px;
+}
+
+/* Make OCR output areas clearly separated */
+.instructions div[id^="output"] {
+    margin-top: 10px;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    background: rgba(0,0,0,0.25);
+    padding: 10px;
+}
+
+/* Style editable OCR text */
+.instructions pre[contenteditable="true"] {
+    margin: 0;
+    padding: 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    outline: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.25;
+}
+
+/* Preview images get a frame so they don't blend into the background */
+.instructions div[id^="imagePreview"] img {
+    display: block;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(0,0,0,0.25);
+    padding: 6px;
+    max-width: 300px;
+}
+
+
+/* -----------------------------
+   BUTTONS
+   ----------------------------- */
+
+/* Base button style */
+button {
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(255,255,255,0.08);
+    color: inherit;
+    transition: transform 0.06s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover {
+    background: rgba(255,255,255,0.13);
+    border-color: rgba(255,255,255,0.35);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Make “Extract” buttons visually distinct */
+button[onclick^="processImage"] {
+    background: rgba(80, 160, 255, 0.18);
+    border-color: rgba(80, 160, 255, 0.35);
+}
+
+button[onclick^="processImage"]:hover {
+    background: rgba(80, 160, 255, 0.25);
+}
+
+/* Make “Apply OCR” buttons distinct */
+button[onclick^="add"] {
+    background: rgba(80, 160, 255, 0.18);
+    border-color: rgba(80, 160, 255, 0.35);
+}
+
+button[onclick^="add"]:hover {
+    background: rgba(80, 160, 255, 0.25);
+}
+
+/* Make copy button distinct */
+#copyWikiBtn {
+    background: rgba(255, 200, 80, 0.18);
+    border-color: rgba(255, 200, 80, 0.35);
+}
+
+#copyWikiBtn:hover {
+    background: rgba(255, 200, 80, 0.25);
+}
+
+/* Create Page button (blue) */
+#createPageBtn {
+    background: rgba(80, 160, 255, 0.18);
+    border-color: rgba(80, 160, 255, 0.35);
+}
+
+#createPageBtn:hover {
+    background: rgba(80, 160, 255, 0.25);
+}
+
+/* Upload Pictures button (green) */
+#uploadPicsBtn {
+    background: rgba(90, 220, 160, 0.18);
+    border-color: rgba(90, 220, 160, 0.35);
+}
+
+#uploadPicsBtn:hover {
+    background: rgba(90, 220, 160, 0.25);
+}
+
+/* Choose file button */
+[type=file]::file-selector-button {
+    font-family: Nunito;
+    font-weight: bold;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    background-color: #596b78;
+    color: white;
+    border-radius: 5px;
+}
+
+.buttonRow {
+    margin-top: 15px;
+    justify-content: center;
+    display: flex;
+    gap: 10px;
+}
+
+/* -----------------------------
+   SELECTS / INPUTS
+   ----------------------------- */
+select, input[type="text"] {
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 9px 10px;
+    background: rgba(0,0,0,0.20);
+    color: inherit;
+}
+
+select:focus, input[type="text"]:focus, pre[contenteditable="true"]:focus {
+    outline: 2px solid rgba(80, 160, 255, 0.35);
+    outline-offset: 2px;
+}
+
+/* -----------------------------
+   PAGE LAYOUT (Desktop: 2 columns)
+   ----------------------------- */
+
+.pageLayout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Desktop layout */
+@media (min-width: 1100px) {
+    .pageLayout {
+        grid-template-columns: minmax(520px, 720px) 1fr;
+    }
+}
+
+/* Make headers inside panes feel grouped */
+.leftPane h3,
+.rightPane h3 {
+    margin-top: 18px;
+}
+
+.leftPane {
+    border-right: 2px dashed rgba(255,255,255,0.18);
+}
+
+.wikiOutput{
+    padding: 5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.9rem;
+    line-height: 1.35;
+}
+
+/* -----------------------------
+   Collapsible OCR panels
+   ----------------------------- */
+.panelHeader{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    cursor:pointer;
+    padding:10px 12px;
+    border-radius:10px;
+    background: rgba(255, 200, 80, 0.18);
+    border: 1px solid rgba(255, 200, 80, 0.35);
+    user-select:none;
+    margin-bottom:10px;
+}
+
+.panelTitle{ font-weight:600; }
+.panelStatus{ font-size: 12px; opacity: 0.85; }
+.panelChevron{ opacity:0.75; }
+
+.instructions.collapsed .panelChevron{ transform: rotate(-90deg); }
+
+.instructions.collapsed .panelBody{
+    display:none;
+}
+
+/* Is applied to a specific panel after verify button is pressed */
+.instructions.is-complete {
+    border-color: rgba(90, 220, 160, 0.35);
+}
+
+.instructions.is-complete .panelHeader {
+    background: rgba(90, 220, 160, 0.18);
+    border-color: rgba(90, 220, 160, 0.35);
+}
+
+
+/* -----------------------------
+   INPUT TABLE: label + field side-by-side
+   ----------------------------- */
+.tableRow{
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+    width: 95%;
+}
+
+.tableCell.text{
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.tableCell.data input,
+.tableCell.data select,
+.tableCell.data textarea{
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px){
+    .tableRow{ grid-template-columns: 1fr; }
+}
+
+/* -----------------------------
+   GLYPHS
+   ----------------------------- */
+
+/* Cropped screenshot */
+#ss-canvas {
+    border-color: #fff;
+    max-width: 60%;
+    max-height: auto !important;
+    height: auto !important;
+    padding-top: 5px;
+    margin: auto;
+    display: none;
+}
+
+#ss-canvas.is-visible{
+    display: block;
+}
+
+.txt-glyph-disp {
+    font-family: "NMS Glyphs" !important;
+    font-weight: bold;
+    font-size: 33px;
+}
+
+#textInput {
+    font-family: "NMS Glyphs";
+    padding: 10px;
+    font-size: 30px;
+    margin-top: 10px !important;
+    width: 60%;
+    height: auto;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    background: rgba(0,0,0,0.20) !important;
+    color: inherit;
+    display: block;
+    margin: 0 auto;     
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#error {
+    color: red;
+    margin-top: 5px;
+}
+
+.glyph {
+    font-family: "NMS Glyphs" !important;
+    font-weight: bold !important;
+    font-size: 30px !important; 
+}
+
+#glyph-buttons-container {
+    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(8,auto);
+    max-width: 20rem;
+    margin: auto;
+    gap: 5px;
+}
+
+.buttons {
+    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(2,auto);
+    max-width: 20rem;
+    margin: auto;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+
+
+/* -----------------------------
+   HEADER
+   ----------------------------- */
+.siteHeader{
+    margin-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 18, 20, 0.65);
+    backdrop-filter: blur(6px);
+    text-align: center;
+}
+
+.headerInner{
+    max-width: 1600px;
+    margin: auto;
+    padding: 20px 20px;
+
+}
+
+/* -----------------------------
+   FOOTER
+   ----------------------------- */
+.siteFooter {
+    margin-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 18, 20, 0.65);
+    backdrop-filter: blur(6px);
+    text-align: center;
+}
+
+.footer-strip {
+    height: 5px;
+    background: linear-gradient(90deg, #4b9ad2, #94cffa, #f51e55, #4b9ad2);
+    background-size: 300% 100%;
+    animation: stripMove 10s linear infinite;
+    margin-bottom: 1rem;
+}
+
+@keyframes stripMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+.footerInner {
+    max-width: 1600px;
+    margin: auto;
+    padding: 20px 20px;
+}
+
+/* -----------------------------
+   MISC MOBILE
+   ----------------------------- */
+@media screen and (max-width: 1099px) {
+    .leftPane {
+        border-right: none;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    #glyph-buttons-container {
+        display: grid;
+        grid-template-columns: repeat(4,auto);
+        max-width: 20rem;
+        margin: auto;
+        gap: 5px;
+    }
+    .panelBody {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 419px) {
+    .buttonRow {
+        font-size: 0.5rem !important;
+    }
+    #copyWikiBtn, #createPageBtn, #uploadPicsBtn {
+        font-size: 0.7rem
+    }    
+}
